@@ -1,0 +1,18 @@
+build/
+out/
+.xmake/
+.toast/
+
+# include is mirrored from src by the build
+include/
+
+.vs/
+.vscode/
+.idea/
+.cache/
+compile_commands.json
+*.user
+
+# editor extension build output
+bin/
+obj/

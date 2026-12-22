@@ -1,0 +1,32 @@
+<!--
+	The extension's Toast Editor extension (C#, Avalonia)
+
+	The editor builds and loads any .csproj it finds in editor/, next to the
+	native library, and rebuilds it when you save a .cs, .axaml or .csproj
+	file
+
+	Delete this folder if your extension doesn't need anything in the editor
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+	<!--
+		Where the editor SDK is
+
+		The editor passes ToastEditorDir when it builds
+		an IDE uses TOAST_EDITOR_SDK (the editor sets it when it starts),
+		or a toast-editor build next to this repository
+	-->
+	<PropertyGroup>
+		<ToastEditorDir Condition="'$(ToastEditorDir)' == '' and '$(TOAST_EDITOR_SDK)' != ''">$([MSBuild]::EnsureTrailingSlash('$(TOAST_EDITOR_SDK)'))</ToastEditorDir>
+		<ToastEditorBuild>$(MSBuildThisFileDirectory)..\..\toast-editor\build\windows\x64\</ToastEditorBuild>
+		<ToastEditorDir Condition="'$(ToastEditorDir)' == '' and Exists('$(ToastEditorBuild)debug\sdk\editor\EditorExtension.props')">$(ToastEditorBuild)debug\sdk\editor\</ToastEditorDir>
+		<ToastEditorDir Condition="'$(ToastEditorDir)' == '' and Exists('$(ToastEditorBuild)releasedbg\sdk\editor\EditorExtension.props')">$(ToastEditorBuild)releasedbg\sdk\editor\</ToastEditorDir>
+		<ToastEditorDir Condition="'$(ToastEditorDir)' == '' and Exists('$(ToastEditorBuild)release\sdk\editor\EditorExtension.props')">$(ToastEditorBuild)release\sdk\editor\</ToastEditorDir>
+		<ToastEditorDir Condition="'$(ToastEditorDir)' != ''">$([MSBuild]::EnsureTrailingSlash('$(ToastEditorDir)'))</ToastEditorDir>
+	</PropertyGroup>
+	<Import Project="$(ToastEditorDir)EditorExtension.props" />
+
+	<PropertyGroup>
+		<RootNamespace>editor.Example</RootNamespace>
+		<AssemblyName>example.editor</AssemblyName>
+	</PropertyGroup>
+</Project>

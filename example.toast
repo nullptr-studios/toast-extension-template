@@ -1,0 +1,47 @@
+# The extension manifest
+# The engine and the editor read this file to find, build and load the
+# extension; the rename script fills in the first fields
+
+# Display name, shown in the editor's Extensions tab
+# Also the folder your assets/ are mounted under: core://<name>/...
+name = "Example"
+author = "Alexey"
+
+# Unique id
+# Projects and other extensions refer to you by it, so choose it once
+# and keep it (reverse domain style works well)
+id = "com.alexey.example"
+
+# Your C++ namespace, the Lua table scripts reach you through, and the prefix
+# of the export macro (EXAMPLE_API). Lowercase identifier.
+namespace = "example"
+
+# [major, minor, patch]
+version = [0, 1, 0]
+
+# Other extensions you need
+# Each is a git url (optionally followed by a space and a tag or branch) or a
+# folder relative to this file
+# They always load before you, and their public headers and libraries are
+# available to your build
+#   dependencies = [
+#       "https://github.com/someone/toast-input v1.2.0",
+#       "../my-other-extension",
+#   ]
+dependencies = []
+
+[Metadata]
+# How the extension looks in the editor
+# a color preset name (Blue, Cyan, Green, Orange, Red, Purple...)
+# and a Lucide icon name (lucide.dev/icons)
+color = "Blue"
+icon = "puzzle"
+description = ""
+
+[Config]
+# Between extensions that don't depend on each other, a higher order loads first
+order = 0
+# true loads you as late as possible:
+# after every extension that doesn't ask for the same
+# Useful for things that want to see everything else registered
+after_dependencies = false
